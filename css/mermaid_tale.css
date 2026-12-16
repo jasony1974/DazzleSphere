@@ -1,67 +1,328 @@
+/* ============================================================
+   MERMAID TALE PROTOTYPE
+   Start with the controls in :root when you want to tweak it.
+   ============================================================ */
+
+:root {
+  --story-width: 46rem;
+  --story-font-size: clamp(1.12rem, 0.96rem + 0.45vw, 1.42rem);
+  --story-line-height: 1.72;
+  --story-padding: clamp(1.1rem, 3vw, 2rem);
+  --text-surface: rgba(3, 18, 30, 0.76);
+  --text-surface-light: rgba(247, 241, 226, 0.90);
+  --text-color: #f7fbff;
+  --dark-text-color: #172433;
+  --transition-time: 450ms;
+  --image-fade: clamp(14rem, 34svh, 24rem);
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
 body {
-    background-image: url("orange_sunrise.jpg");
-    background-attachment: fixed;
-    background-position: center;
-    background-repeat: no-repeat;
+  margin: 0;
+  background: #062b45;
+  color: var(--text-color);
+  font-family: "Crimson Pro", Georgia, serif;
+}
+img { display: block; max-width: 100%; }
+
+/* 1. FIXED VISUAL BACKGROUND */
+.visual-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: #062b45;
+}
+.gradient-layer,
+.light-layer {
+  position: absolute;
+  inset: -4%;
+}
+.gradient-layer {
+  background: linear-gradient(155deg, #0d5f77, #0a3551 52%, #031827);
+  transition: background var(--transition-time) linear;
+}
+.light-layer {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(181, 244, 246, 0.28), transparent 38%),
+    linear-gradient(to bottom, rgba(255,255,255,0.04), rgba(0,0,0,0.18));
+  mix-blend-mode: screen;
+  opacity: .7;
+}
+
+/* 2. TITLE */
+.title-scene {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+  /* Dark underwater blue at the top, then gradually lightening toward
+     the sampled top-edge color of IMG_9149.jpg (#a7a099). Keeping the
+     final portion nearly solid prevents a visible seam into the photo. */
+  background: linear-gradient(
+    180deg,
+    #062b45 0%,
+    #174b66 30%,
+    #52778a 62%,
+    #8e9697 84%,
+    #a7a099 96%,
+    #a7a099 100%
+  );
+}
+.title-content { transform: translateY(-2vh); }
+.eyebrow {
+  margin: 0 0 1rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  font-size: .78rem;
+  opacity: .75;
+}
+.title-scene h1 {
+  margin: 0;
+  font-family: "Blackadder ITC", "Lucida Calligraphy", "URW Chancery L", cursive;
+  font-size: clamp(4.5rem, 15vw, 10.5rem);
+  font-weight: 400;
+  line-height: .78;
+  color: #07131d;
+  text-shadow: 0 2px 10px rgba(167, 234, 239, .45);
+}
+.scroll-cue { margin-top: 3rem; opacity: .78; }
+
+/* 3. STORY TEXT */
+.story-block {
+  width: min(calc(100% - 2rem), var(--story-width));
+  margin: clamp(6rem, 14vh, 12rem) auto;
+  padding: var(--story-padding);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 1rem;
+  background: var(--text-surface);
+  box-shadow: 0 1.4rem 4rem rgba(0,0,0,.24);
+  backdrop-filter: blur(9px) saturate(.9);
+  -webkit-backdrop-filter: blur(9px) saturate(.9);
+  font-size: var(--story-font-size);
+  line-height: var(--story-line-height);
+}
+.story-block p { margin: 0 0 1.45em; }
+.story-block p:last-child { margin-bottom: 0; }
+.beat {
+  text-align: center;
+  font-size: 1.18em;
+  font-style: italic;
+  letter-spacing: .025em;
+}
+.dialogue {
+  margin: 2rem 0;
+  padding-left: 1.15rem;
+  border-left: 2px solid rgba(213, 230, 219, .38);
+}
+.prototype-end {
+  margin-top: 3rem !important;
+  text-align: center;
+  opacity: .75;
+  font-style: italic;
+}
+
+/* 4. FULL-SCREEN IMAGE MOMENTS */
+.image-reveal {
+  position: relative;
+  min-height: 165svh;
+  margin: calc(var(--image-fade) * -0.72) 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+/* The image is taller than the viewport and fades to transparency at both
+   edges. The moving gradient remains visible underneath, so photographs
+   dissolve into the surrounding color instead of ending on a hard line. */
+.image-reveal img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,.08) 8%,
+    rgba(0,0,0,.28) 18%,
+    rgba(0,0,0,.58) 30%,
+    rgba(0,0,0,.84) 41%,
+    #000 49%,
+    #000 51%,
+    rgba(0,0,0,.84) 59%,
+    rgba(0,0,0,.58) 70%,
+    rgba(0,0,0,.28) 82%,
+    rgba(0,0,0,.08) 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,.08) 8%,
+    rgba(0,0,0,.28) 18%,
+    rgba(0,0,0,.58) 30%,
+    rgba(0,0,0,.84) 41%,
+    #000 49%,
+    #000 51%,
+    rgba(0,0,0,.84) 59%,
+    rgba(0,0,0,.58) 70%,
+    rgba(0,0,0,.28) 82%,
+    rgba(0,0,0,.08) 92%,
+    transparent 100%
+  );
+}
+.sunrise-reveal img { object-position: center 57%; }
+.mermaid-reveal img { object-position: 64% center; }
+
+/* 5. TEMPORARY LIGHTHOUSE ENTRANCE */
+.lighthouse-placeholder {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.25) 18%, rgba(0,0,0,.75) 38%, #000 49%, #000 51%, rgba(0,0,0,.75) 62%, rgba(0,0,0,.25) 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.25) 18%, rgba(0,0,0,.75) 38%, #000 49%, #000 51%, rgba(0,0,0,.75) 62%, rgba(0,0,0,.25) 82%, transparent 100%);
+  background:
+    radial-gradient(circle at 35% 18%, rgba(142, 165, 133, .18), transparent 28%),
+    linear-gradient(145deg, #35463c, #17231e 55%, #080c0a);
+}
+.lighthouse-placeholder img {
+  object-position: 48% center;
+  filter: brightness(.76) saturate(.72) contrast(1.08);
+}
+
+/* 6. BLACKOUT */
+.darkness {
+  background: rgba(0,0,0,.94);
+  border-color: rgba(255,255,255,.06);
+}
+.full-blackout {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  min-height: 210svh;
+  margin: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, .18) 5%,
+    rgba(0, 0, 0, .55) 11%,
+    rgba(0, 0, 0, .88) 16%,
+    #000 20%,
+    #000 80%,
+    rgba(0, 0, 0, .88) 84%,
+    rgba(0, 0, 0, .55) 89%,
+    rgba(0, 0, 0, .18) 95%,
+    transparent 100%
+  );
+}
+
+/* 7. FOOTER */
+footer {
+  padding: 4rem 1rem 5rem;
+  text-align: center;
+  background: #071723;
+}
+footer a {
+  color: #d7eff2;
+  font-size: 1.15rem;
+  text-underline-offset: .25em;
+}
+
+/* 8. TABLET AND NARROW DESKTOP */
+@media (max-width: 900px) {
+  .image-reveal img {
+    height: auto;
+    min-height: 70svh;
+    max-height: 100svh;
+    object-fit: contain;
+    background: #061521;
   }
-  
-  footer {
-      font-family: 'Crimson Pro', serif;
-      text-align: center;
-    }
-  
-  #texture-container{
-      display: flex;  
-      margin: 6%;
-      width: 88%;
-      height: 90%;
-      justify-content: center;
-      align-items: center;
-    background-color: rgba(0, 0, 0, .30);
-    }
-    
-    #empty{
-      margin: auto;
-      width: 75%;
-      padding-top: 50%;
-    }
- 
-    #content{
-      margin: auto;
-      width: 75%;
-      padding-top: 5%;
-    }
-  
-  h1{
-      color: white;
-      font-family: 'Crimson Pro', serif;
-      font-size: 3vw;
-      text-align: center;
-      padding-top: 5%;
-      padding-bottom: 10%;
-    }
- 
-  .section{
-      padding-top: 0;
-    }
-  
-  p {
-      color: white;
-      font-family: 'Crimson Pro', serif;
-      font-size: 1.7vw;
-    }
-  
-  .caps{
-      color: rgba(0,0,0);
-      float:left;
-      margin-top: 0;
-      font-size: 5vw;
-      line-height: 3.5vw;
-      padding-right: .4vw;
-      position:relative;
-    }
-  
-  a{
-      color: rgb(197, 120, 53);
-      font-family: 'Crimson Pro', serif;
-    }
+  .sunrise-reveal {
+    background: linear-gradient(#9b796d, #27384a 65%, #0c2435);
+  }
+  .mermaid-reveal {
+    background: linear-gradient(#1b7c9a, #0b4968 60%, #05273d);
+  }
+}
+
+/* 9. PHONE */
+@media (max-width: 600px) {
+  :root {
+    --image-fade: clamp(10rem, 26svh, 16rem);
+    --story-line-height: 1.62;
+    --text-surface: rgba(3, 18, 30, 0.84);
+  }
+  .title-scene { padding-inline: 1rem; }
+  .story-block {
+    width: calc(100% - 1rem);
+    margin-block: 4.5rem;
+    border-radius: .75rem;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .image-reveal { min-height: 78svh; }
+  .image-reveal img { min-height: auto; max-height: 88svh; }
+  .full-blackout { min-height: 200svh; }
+  .lighthouse-placeholder img { object-position: 28% center; }
+}
+
+/* 10. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gradient-layer { transition: none; }
+  .full-blackout { min-height: 160svh; background: #000; }
+}
+
+/* The first image follows the title card, so its transparent upper fringe
+   needs a stable color that exactly matches the title's bottom edge.
+   Do not pull this reveal upward over the title; begin it at the boundary
+   and let the photograph emerge gradually from the shared #a7a099 color. */
+.sunrise-reveal {
+  margin-top: 0;
+  background: linear-gradient(
+    to bottom,
+    #a7a099 0%,
+    #a7a099 18%,
+    #b1aa9f 36%,
+    #a19c96 58%,
+    #78828a 78%,
+    #617080 100%
+  );
+}
+
+/* V10 additional visual moments */
+.island-reveal img { object-position: center center; }
+.technospy-reveal img { object-position: center center; }
+@media (max-width: 900px) {
+  .island-reveal img, .technospy-reveal img { object-fit: cover; width: 100%; height: 100%; max-height: none; }
+  .island-reveal img { object-position: 70% center; }
+  .technospy-reveal img { object-position: 55% center; }
+}
+
+/* Final tail reveal and closing title */
+.final-tail-reveal img { object-position: center center; }
+.end-title-scene {
+  min-height: 72svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+.end-title-scene h2 {
+  margin: 0;
+  font-family: "Blackadder ITC", "Lucida Calligraphy", "URW Chancery L", cursive;
+  font-size: clamp(4rem, 13vw, 9rem);
+  font-weight: 400;
+  line-height: .9;
+  color: #07131d;
+  text-shadow: 0 2px 10px rgba(167, 234, 239, .45);
+}
+@media (max-width: 900px) {
+  .final-tail-reveal img {
+    object-fit: contain;
+    object-position: center center;
+  }
+}
